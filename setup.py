@@ -1,34 +1,40 @@
 
 """
-Setup configuration for the MCP4922 DAC Python library.
+Installation configuration for the MCP4922 DAC package.
 """
 
 import os
 from setuptools import setup, find_packages
 
 
-def read_readme():
-    """Read the README.md file if it exists."""
-    readme_file = os.path.join(os.path.dirname(__file__), "README.md")
+def fetch_readme():
+    """Load project documentation from README.md."""
+    project_dir = os.path.dirname(os.path.abspath(__file__))
+    readme_path = os.path.join(project_dir, "README.md")
 
-    if os.path.exists(readme_file):
-        with open(readme_file, "r", encoding="utf-8") as file:
-            return file.read()
+    if os.path.isfile(readme_path):
+        with open(readme_path, encoding="utf-8") as readme:
+            return readme.read()
 
-    return "Python Library for driving MCP4922 DAC on Raspberry Pi"
+    return "A Python package for controlling the MCP4922 DAC using Raspberry Pi."
 
 
 setup(
     name="rpi-mcp4922",
     version="1.0.0",
+
     author="mrwunderbar666",
     author_email="",
+
     maintainer="AymericFerreira",
     maintainer_email="aymeric.ferreira@gmail.com",
-    description="Python Library for driving MCP4922 DAC on Raspberry Pi",
-    long_description=read_readme(),
+
+    description="Python package to interface with MCP4922 DAC on Raspberry Pi",
+    long_description=fetch_readme(),
     long_description_content_type="text/markdown",
+
     url="https://github.com/mrwunderbar666/Python-RPi-MCP4922",
+
     packages=find_packages(),
 
     classifiers=[
@@ -62,7 +68,14 @@ setup(
         ],
     },
 
-    keywords="raspberry pi, mcp4922, dac, spi, gpio, digital to analog",
+    keywords=[
+        "raspberry pi",
+        "mcp4922",
+        "dac",
+        "spi",
+        "gpio",
+        "digital to analog",
+    ],
 
     project_urls={
         "Bug Reports": "https://github.com/mrwunderbar666/Python-RPi-MCP4922/issues",
