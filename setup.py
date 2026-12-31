@@ -1,6 +1,5 @@
-
 """
-Installation configuration for the MCP4922 DAC package.
+Setup script for installing and configuring the MCP4922 DAC Python package.
 """
 
 import os
@@ -8,15 +7,15 @@ from setuptools import setup, find_packages
 
 
 def fetch_readme():
-    """Load project documentation from README.md."""
-    project_dir = os.path.dirname(os.path.abspath(__file__))
-    readme_path = os.path.join(project_dir, "README.md")
+    """Retrieve the project description from the README.md file."""
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    readme_file = os.path.join(base_dir, "README.md")
 
-    if os.path.isfile(readme_path):
-        with open(readme_path, encoding="utf-8") as readme:
-            return readme.read()
+    if os.path.isfile(readme_file):
+        with open(readme_file, encoding="utf-8") as file:
+            return file.read()
 
-    return "A Python package for controlling the MCP4922 DAC using Raspberry Pi."
+    return "A Python library for interfacing with the MCP4922 DAC on Raspberry Pi."
 
 
 setup(
@@ -29,7 +28,7 @@ setup(
     maintainer="AymericFerreira",
     maintainer_email="aymeric.ferreira@gmail.com",
 
-    description="Python package to interface with MCP4922 DAC on Raspberry Pi",
+    description="A Python interface for operating the MCP4922 DAC with Raspberry Pi",
     long_description=fetch_readme(),
     long_description_content_type="text/markdown",
 
